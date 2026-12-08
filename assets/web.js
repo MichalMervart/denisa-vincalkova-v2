@@ -148,7 +148,7 @@
   /* ---------- lightbox portfolia ---------- */
   const lb = $('dialog.lb');
   if (lb) {
-    const im = $('.lb__img', lb), title = $('.lb__title', lb), meta = $('.lb__meta', lb),
+    const im = $('.lb__img', lb), meta = $('.lb__meta', lb),
       count = $('.lb__count', lb), book = $('[data-book]', lb);
     let list = [], cur = 0;
     const pad = n => String(n).padStart(2, '0');
@@ -158,10 +158,9 @@
       im.classList.remove('is-in');
       im.src = b.dataset.full;
       im.alt = $('img', b).alt;
-      title.textContent = b.dataset.title;
       meta.textContent = b.dataset.meta;
       count.textContent = pad(cur + 1) + ' / ' + pad(list.length);
-      book.dataset.prefillMsg = (cz ? 'Inspirace: snímek „' : 'Inspiration: photo “') + b.dataset.title + (cz ? '“' : '”');
+      book.dataset.prefillMsg = (cz ? 'Inspirace: snímek ' : 'Inspiration: photo ') + b.dataset.n + (cz ? ' z portfolia' : ' from the portfolio');
       const done = () => im.classList.add('is-in');
       if (im.decode) im.decode().then(done, done); else done();
     };
